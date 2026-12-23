@@ -1,0 +1,3 @@
+*.bat -text
+*.wasm binary
+ml/*.json -diff
