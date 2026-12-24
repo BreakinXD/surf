@@ -1,101 +1,119 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>SURF</title>
-<meta name="claude:search" content="A DJ workspace. Drop in MP3 or WAV files and it finds BPM, key and Camelot code in the browser, suggests transitions, mashups and unexpected pairs across the library, splits vocals from the beat to build playable mashups, and orders DJ sets with export for rekordbox. Dark industrial look with a large colour wheel. Also known as a BPM and key finder, mashup maker, harmonic mixing tool or set planner.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#1d1f1e;--plate:#292c2a;--line:#434743;--ink:#f0eee6;--dim:#b3b5ab;--bone:#e9e4d4;--bad:#ff8a73;--mid:#e6cf86;--good:#a9dba0;--c:'Barlow Condensed','Arial Narrow',sans-serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-header,footer{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:16px}
-h1{font:700 44px/1 var(--c);margin:0;letter-spacing:-.01em}
-header p{margin:0;color:var(--dim);flex:1 1 220px;line-height:1.35}
-h2{font:600 30px/1.1 var(--c);margin:0}h3{font:600 21px/1.2 var(--c);margin:0}
-button,select,input,textarea{font:500 16px/1.2 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--plate);border:1px solid var(--line);border-radius:3px;min-height:44px;padding:8px 14px}
-button{cursor:pointer}button:hover{border-color:var(--bone)}button:disabled{opacity:.4;cursor:default}
-.main{background:var(--bone);color:#1d1f1e;border-color:var(--bone);font-weight:600}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.view{padding-bottom:40px}.view>.wide,.top{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:36px}
-#wheel{display:block;width:100%;max-width:560px;margin:auto}
-#wheel path{stroke:var(--bg);stroke-width:3}#wheel .has{cursor:pointer}
-#wheel text{font-family:var(--c);font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.deck{display:grid;gap:14px}
-.deck h2{overflow-wrap:anywhere}
-.nums{display:flex;flex-wrap:wrap;gap:4px 28px}.nums div{font:600 46px/1 var(--c)}.nums small{display:block;font:400 14px/1.4 Barlow,sans-serif;color:var(--dim)}
-#wave{display:block;width:100%;height:72px;background:var(--plate);cursor:pointer}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row label{display:flex;gap:8px;align-items:center;color:var(--dim)}
-#bpm{width:92px}.note{margin:0;color:var(--mid);font-size:15px}
-.next{list-style:none;margin:0;padding:0}.next li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.next div>span{font-size:14px;color:var(--dim)}.next .row{flex-wrap:nowrap}
-.chip{display:inline-grid;place-items:center;width:50px;height:32px;border-radius:3px;font:700 20px/1 var(--c);color:#161716;background:var(--line)}
-.lk{background:none;border:0;padding:0;min-height:28px;text-align:left;font-weight:600;overflow-wrap:anywhere}.lk:hover{text-decoration:underline}
-.set{background:#151716;padding-block:32px}.set>*{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.bar h2{flex:1 1 200px}
-#list{list-style:none;margin-block:0}
-.t{display:grid;grid-template-columns:44px minmax(0,1fr) 70px 54px 92px 140px;gap:12px;align-items:center;background:var(--plate);padding:6px 10px;border-radius:3px}
-.t.on{background:#3b3f3c}.t b.n{font:600 24px/1 var(--c)}.t .sub{display:block;font-size:14px;color:var(--dim)}
-.en{height:8px;background:var(--bg)}.en i{display:block;height:100%;background:var(--bone)}
-.ic{width:44px;padding:0;background:none;border-color:transparent;font-size:18px}
-.j{padding:5px 10px 5px 66px;font-size:15px;color:var(--dim)}
-.Smooth{color:var(--good)}.Workable{color:var(--mid)}.Risky{color:var(--bad)}.Smooth,.Workable,.Risky{font-weight:600}
-#say{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;margin:0;z-index:4;background:#0e0f0f;color:var(--ink);border:1px solid var(--bone);border-radius:4px;padding:12px 18px;width:max-content;max-width:min(620px,calc(100vw - 32px))}
-#player{position:sticky;bottom:0;background:var(--bone);color:#1d1f1e;z-index:3}#player>div{max-width:1240px;margin:auto;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-#player p{margin:0;flex:1 1 240px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}#player button{background:#1d1f1e;color:var(--ink)}#player progress{width:100%;height:5px;accent-color:#1d1f1e}
-dialog{background:var(--plate);color:var(--ink);border:1px solid var(--bone);border-radius:4px;max-width:560px;width:calc(100% - 32px);padding:22px}dialog::backdrop{background:#000a}
-dialog p{margin:8px 0 14px;color:var(--dim)}textarea{width:100%;min-height:190px;line-height:1.45;background:var(--bg)}
-footer{padding-block:28px 40px;color:var(--dim);font-size:15px}footer p{max-width:75ch;margin:0 0 8px}
-body.drag{outline:6px solid var(--bone);outline-offset:-6px}[hidden]{display:none!important}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}#wheel{max-width:430px}}
-@media(max-width:640px){.t{grid-template-columns:44px minmax(0,1fr) 50px 50px;gap:6px 8px}.t .en{display:none}.t .acts{grid-column:2/-1;display:flex}.j{padding-left:62px}.next li{grid-template-columns:52px minmax(0,1fr)}.next .row{grid-column:2}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SURF: hear the transition</title>
+<meta name="description" content="Drop in two songs and hear the transition or mashup between them, in several versions, right in your browser.">
+<meta name="theme-color" content="#2a2a2a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff5b2e' d='M0 0h16v7H0z'/%3E%3Cpath fill='%236cd0ff' d='M0 9h16v7H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="app/fonts/martian-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<svg width="0" height="0" hidden aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 2v20l17-10z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M4 2h6v20H4zM14 2h6v20h-6z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></symbol>
+  <symbol id="i-good" viewBox="0 0 16 16"><path d="M1.5 8.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M1 10c2.300-5 4.700-5 7-2s4.700 3 7-2" fill="none" stroke="currentColor" stroke-width="2.600"/></symbol>
+  <symbol id="i-bad" viewBox="0 0 16 16"><path d="M2.500 2.500l11 11M13.500 2.500l-11 11" fill="none" stroke="currentColor" stroke-width="2.600"/></symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M11 2L4.500 8l6.500 6z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M5 2l6.500 6L5 14z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M2 11l6-6.500L14 11z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M2 5l6 6.500L14 5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 16 16"><path d="M5 14V3M2 6l3-3.500L8 6M11 2v11M8 10l3 3.500L14 10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
 
-nav{display:flex;gap:4px;flex-wrap:wrap}nav a{font:600 22px/1 var(--c);color:var(--dim);text-decoration:none;padding:12px 12px;border-bottom:3px solid transparent}nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-color:var(--bone)}
-header .row{margin-left:auto}.wide{padding-top:18px}.lead{color:var(--dim);margin:6px 0 18px;max-width:70ch}
-.acts{display:flex;justify-content:flex-end}.t input[type=checkbox]{min-height:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{min-height:36px;padding:5px 11px;font-size:15px}.tag[aria-pressed=true]{background:var(--bone);color:#1d1f1e;border-color:var(--bone)}
-.Strong{color:var(--good)}.Experimental,.Unexpected{color:var(--mid)}.Difficult{color:var(--bad)}.Strong,.Experimental,.Unexpected,.Difficult{font-weight:600}
-.grow{flex:1 1 220px}.dis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
-.pairs{list-style:none;margin:0;padding:0}.pairs li{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}.pairs .two{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 12px;align-items:center}.pairs small{font-size:15px;color:var(--dim)}
-#map{display:block;width:100%;aspect-ratio:1;background:#151716;touch-action:manipulation}#map text{font:500 13px Barlow,sans-serif;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#151716;stroke-width:4px}#map g{cursor:pointer}
-.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;margin-right:-1px}.seg [aria-pressed=true]{background:var(--bone);color:#1d1f1e;font-weight:600}
-.labs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.song{background:var(--plate);padding:16px;border-radius:4px;display:grid;gap:12px;align-content:start}.song select{width:100%;background:var(--bg)}
-.lane{display:block;width:100%;height:84px;background:var(--bg);cursor:pointer}
-.mix{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center}input[type=range]{padding:0;border:0;background:none;accent-color:var(--bone);width:100%}
-.big{font:600 30px/1.1 var(--c)}.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:20px 0}.ctl label,.ctl .f{display:grid;gap:5px;color:var(--dim);font-size:15px}.ctl input[type=number]{width:110px}
-.bar2{height:8px;background:var(--bg)}.bar2 i{display:block;height:100%;background:var(--bone);width:0}
-#curve{display:block;width:100%;height:150px;background:#151716}.hint{padding:4px 10px 8px 66px;font-size:15px;color:var(--dim)}.hint button{min-height:36px;padding:5px 12px;margin:4px 0}
-.empty{padding:36px 0;color:var(--dim)}details.more{color:var(--dim)}details.more summary{cursor:pointer;min-height:44px;padding:10px 0}a{color:var(--bone)}
-@media(max-width:900px){.dis,.labs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.hint{padding-left:10px}header .row{margin-left:0}nav a{padding:10px 8px;font-size:20px}.mix{grid-template-columns:90px minmax(0,1fr) 40px}}
-</style></head><body>
-<header><h1>SURF</h1><nav aria-label="Main"><a href="#library">Library</a><a href="#discover">Discover</a><a href="#mashup">Mashup lab</a><a href="#sets">Sets</a></nav>
-<div class="row"><button id="paste">Import playlist</button><button id="add" class="main">Add songs</button></div><input id="file" type="file" accept="audio/*,.mp3,.wav,.flac,.aiff,.m4a,.csv,.txt,.xml,.json" multiple hidden></header>
+<header class="top">
+  <h1>SURF</h1>
+  <div class="switch" role="group" aria-label="What to try">
+    <button type="button" data-kind="transition" aria-pressed="true">Transition</button>
+    <button type="button" data-kind="mashup" aria-pressed="false">Mashup</button>
+  </div>
+  <p id="busy" class="busy" role="status"></p>
+  <button type="button" id="add" class="key solid">Add songs</button>
+  <input type="file" id="file" multiple accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aif,.aiff" hidden>
+</header>
 
-<main>
-<section class="view" id="v-library"><div class="top"><svg id="wheel" viewBox="-300 -300 600 600" role="group" aria-label="Camelot wheel with your tracks"></svg><section class="deck" id="deck"></section></div>
-<div class="set"><div class="bar"><h2 id="count">Your library</h2><input id="q" type="search" class="grow" placeholder="Search title, tag, genre, mood or 8A" aria-label="Search the library"><label for="sort">Sort by</label><select id="sort"><option value="added">Newest</option><option value="title">Title</option><option value="bpm">BPM</option><option value="key">Key</option><option value="energy">Energy</option></select><button class="undo">Undo</button><button id="clear">Remove samples</button><button id="look" hidden>Look up BPM, key and genre online</button></div>
-<div class="tags" id="tags" style="margin-bottom:12px"></div><ol id="list" style="list-style:none;display:grid;gap:6px;margin-block:0"></ol></div></section>
+<main id="main" data-kind="transition">
+  <section class="stage" id="stage" aria-label="The two decks">
+    <div class="deck a" id="deck-a"></div>
+    <div class="pads a" id="pads-a" role="group" aria-label="Parts of song A" hidden></div>
+    <div class="pads b" id="pads-b" role="group" aria-label="Parts of song B" hidden></div>
+    <div class="view" id="view">
+      <div class="world" id="world">
+        <canvas id="wa" role="img"></canvas>
+        <canvas id="ru" aria-hidden="true"></canvas>
+        <canvas id="wb" role="img"></canvas>
+        <div class="over" id="over">
+          <div class="edge l" id="edge-l" role="slider" tabindex="0" aria-label="Start of the overlap"></div>
+          <div class="edge r" id="edge-r" role="slider" tabindex="0" aria-label="End of the overlap"></div>
+        </div>
+        <div class="needle" id="needle" aria-hidden="true"></div>
+      </div>
+      <p class="tip" id="tip" hidden></p>
+      <div class="empty" id="empty" hidden>
+        <p id="empty-text"></p>
+        <button type="button" class="key solid big" id="empty-add">Add songs</button>
+      </div>
+    </div>
+    <div class="deck b" id="deck-b"></div>
+  </section>
 
-<section class="view" id="v-discover" hidden><div class="wide"><h2>What goes with what</h2><p class="lead">SURF compares every track in your library with every other one. Strange pairs are listed on purpose: they break the usual rules but can still line up.</p>
-<div class="bar"><div class="seg" id="kind" role="group" aria-label="Kind of pair"></div><span class="grow"></span><button id="vox">Find the vocals</button></div><div class="bar2" id="voxbar" hidden style="margin-bottom:14px"><i></i></div>
-<div class="dis"><div><ul class="pairs" id="pairs"></ul><button id="morepairs" hidden>Show more</button></div><div><svg id="map" role="group" aria-label="Map of tracks that go together"></svg><p class="lead" style="margin-top:10px" id="maptext"></p></div></div></div></section>
+  <section class="transport" aria-label="Playback">
+    <div class="playbar">
+      <button type="button" id="play" class="play" aria-label="Play"><svg><use href="#i-play"/></svg><i id="play-p"></i></button>
+      <div class="now" id="now"><strong id="now-main"></strong><span id="now-sub"></span></div>
+      <button type="button" id="keep" class="key keep" aria-pressed="false"><svg><use href="#i-star"/></svg><span>Keep</span></button>
+    </div>
+    <div class="tools">
+      <div class="length" role="group" aria-label="Length of the overlap in bars">
+        <span>Bars</span>
+        <button type="button" data-bars="4">4</button><button type="button" data-bars="8">8</button><button type="button" data-bars="16">16</button><button type="button" data-bars="32">32</button>
+      </div>
+      <button type="button" class="key" id="loop" aria-pressed="false">Loop</button>
+      <button type="button" class="key" id="zoom" aria-pressed="false">Zoom in</button>
+      <button type="button" class="key" id="undo" disabled>Undo</button>
+      <button type="button" class="key" id="mp3">Save as MP3</button>
+    </div>
+  </section>
 
-<section class="view" id="v-mashup" hidden><div class="wide"><h2>Mashup lab</h2><p class="lead" id="labsay">Pick two songs. SURF splits the vocals from the beat, matches tempo and key, and plays them together.</p>
-<div class="labs"><div class="song" id="sa"></div><div class="song" id="sb"></div></div><div class="bar2" id="labbar" hidden style="margin-top:14px"><i></i></div><div id="labctl"></div></div></section>
+  <section class="takes" id="takes" aria-label="Takes"></section>
 
-<section class="view" id="v-sets" hidden><div class="wide"><div class="bar"><select id="setpick" aria-label="Choose a set"></select><button id="newset">New set</button><button id="copyset">Duplicate</button><button id="renset">Rename</button><button id="delset">Delete set</button><button class="undo">Undo</button></div>
-<h2 id="settitle"></h2><p class="lead" id="setsum"></p><svg id="curve" role="img" aria-label="Energy and BPM across the set"></svg>
-<div class="ctl"><label for="mode">Order for<select id="mode"><option value="smooth">Smoothest mixes</option><option value="build">Slow build-up</option><option value="high">High energy</option><option value="peak">Peak, then cool down</option><option value="surprise">Surprises</option></select></label><label for="mins">Set length<select id="mins"><option value="0">All tracks</option><option value="30">About 30 min</option><option value="45">About 45 min</option><option value="60">About 60 min</option><option value="90">About 90 min</option><option value="120">About 2 hours</option></select></label><button id="order" class="main">Order my set</button><label for="addto">Add a track<select id="addto"></select></label></div>
-<ol id="setlist" style="list-style:none;margin:0;padding:0"></ol>
-<div class="ctl"><button id="rb" class="main">Export for rekordbox</button><button id="csv">Copy as CSV</button></div><details class="more"><summary>Where your music files are (for rekordbox)</summary><label for="folder">Folder that holds the songs on your computer, such as C:/Users/me/Music/Set or /Users/me/Music/Set</label><input id="folder" style="width:100%;margin-top:8px" placeholder="/Users/me/Music"></details></div></section>
+  <div class="below">
+    <section class="hear" aria-labelledby="verdict">
+      <h2 id="verdict"></h2>
+      <ul id="checks"></ul>
+    </section>
+    <section class="moves" aria-labelledby="moves-h">
+      <h2 id="moves-h">On your decks</h2>
+      <ol id="steps"></ol>
+    </section>
+    <section class="crate" aria-label="Your songs">
+      <div class="crate-top">
+        <button type="button" id="tab-songs" class="tab" aria-pressed="true">Songs</button>
+        <button type="button" id="tab-kept" class="tab" aria-pressed="false">Kept</button>
+        <span class="grow"></span>
+        <button type="button" id="carry" class="key small"></button>
+        <button type="button" id="cue" class="key small" hidden>Save cue sheet</button>
+      </div>
+      <ul id="rows"></ul>
+    </section>
+  </div>
 </main>
-<p id="say" role="status" hidden></p>
-<div id="player" hidden><div><p id="now"></p><button id="half" hidden>Shift half a beat</button><button id="one" hidden>Shift one beat</button><button id="stop">Stop</button><progress id="prog" max="1" value="0" aria-label="Playback"></progress></div></div>
-<footer><p>Songs are analyzed, split and mixed on this device. Ratings compare tempo, key, groove and energy, not taste, so always listen first.</p><p>Quick blends move the pitch a little with the tempo, like a turntable. The mashup lab keeps pitch and tempo separate. Energy is a rough estimate.</p>
-<p class="row"><button id="backup">Save a backup</button><label><input type="checkbox" id="cloud" style="min-height:0;width:20px;height:20px;accent-color:var(--bone)"> Keep my library list and sets in the cloud (no audio)</label></p><p>Vocal, drum and bass splitting uses <a href="https://github.com/deezer/spleeter" target="_blank" rel="noopener">Spleeter by Deezer</a> (MIT licence). Mood words such as dark or driving come from loudness, treble and busyness, not from the lyrics.</p></footer>
-<dialog id="dlg"><h2>Import a playlist</h2><p>Paste one song per line, such as "Artist - Title". Add BPM and Camelot code after commas if you know them: "Artist - Title, 128, 8A".</p><p>For a whole Spotify playlist, export it as a CSV file at <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> and choose that file here. That file also brings in each artist's genres. A rekordbox XML file works too.</p><textarea id="names" aria-label="Song names"></textarea><div class="row" style="margin-top:12px"><button id="ok" class="main">Add songs</button><button id="listfile">Choose a file</button><button id="no">Cancel</button></div></dialog>
-<dialog id="ask"><h2 id="askh"></h2><input id="askv" aria-labelledby="askh" style="width:100%;margin:14px 0"><div class="row"><button id="asky" class="main">Save</button><button id="askn">Cancel</button></div></dialog>
-<script src="engine.js"></script><script src="samples.js"></script><script src="stems.js"></script><script src="dsp.js"></script><script src="match.js"></script><script src="setlogic.js"></script><script src="core.js"></script><script src="io.js"></script><script src="library.js"></script><script src="discover.js"></script><script src="lab.js"></script><script src="sets.js"></script><script src="main.js"></script>
-</body></html>
+
+<dialog id="picker" aria-labelledby="picker-h">
+  <form method="dialog"><h2 id="picker-h"></h2><button class="key small" value="">Close</button></form>
+  <input type="search" id="picker-q" placeholder="Find a song" aria-label="Find a song">
+  <ul id="picker-rows"></ul>
+</dialog>
+<div id="beat" class="beat" popover aria-label="Fix the beat"></div>
+<div id="drop" class="drop" hidden><p>Drop them anywhere</p></div>
+<p id="toast" class="toast" role="status" hidden></p>
+<noscript>SURF needs JavaScript to play your songs.</noscript>
+<script type="module" src="app/ui.js"></script>
+</body>
+</html>

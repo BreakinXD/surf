@@ -1,0 +1,9 @@
+{
+  "license": "All four songs are by Software-Entwicklungskit, from the album \"Everything is Free\", released by the artist under CC0 1.0 (public domain, no credit required). Shortened and re-mastered for SURF. Source: https://github.com/ichbinsoftware/everythingisfree",
+  "songs": [
+    {"id":"caesium","title":"Caesium","artist":"Software-Entwicklungskit","file":"caesium.mp3","truth":{"bpm":130,"beat0":0.05,"camelot":"8B"},"license":"CC0-1.0","source":"https://github.com/ichbinsoftware/everythingisfree/tree/main/src/6.Caesium"},
+    {"id":"rubidium","title":"Rubidium","artist":"Software-Entwicklungskit","file":"rubidium.mp3","truth":{"bpm":132,"beat0":0.05,"camelot":"9B"},"license":"CC0-1.0","source":"https://github.com/ichbinsoftware/everythingisfree/tree/main/src/5.Rubidium"},
+    {"id":"hydrogen","title":"Hydrogen","artist":"Software-Entwicklungskit","file":"hydrogen.mp3","truth":{"bpm":132,"beat0":0.05,"camelot":"11B","camelotAlt":"10B"},"license":"CC0-1.0","source":"https://github.com/ichbinsoftware/everythingisfree/tree/main/src/1.Hydrogen"},
+    {"id":"sodium","title":"Sodium","artist":"Software-Entwicklungskit","file":"sodium.mp3","truth":{"bpm":140,"beat0":0.05,"camelot":"6A"},"license":"CC0-1.0","source":"https://github.com/ichbinsoftware/everythingisfree/tree/main/src/3.Sodium"}
+  ]
+}
